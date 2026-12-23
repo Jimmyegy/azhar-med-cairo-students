@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="نموذج تسجيل بيانات طلاب كلية الطب بنين بالقاهرة - جامعة الأزهر (رقم الجلوس، الرقم القومي، رقم الهاتف)" />
+  <title>تسجيل بيانات طلاب كلية الطب بنين بالقاهرة | جامعة الأزهر</title>
+  <style>
+    :root {
+      --bg: #f3f7f6;
+      --surface: #ffffff;
+      --surface-soft: #eef5f4;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #d5e2df;
+      --primary: #0f766e;
+      --primary-hover: #0d625b;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --success-bg: #ecfdf3;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --error: #b91c1c;
+      --error-bg: #fef2f2;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1414;
+        --surface: #132020;
+        --surface-soft: #1a2c2b;
+        --text: #f1f5f4;
+        --muted: #9eb5b2;
+        --border: #28403e;
+        --primary: #14b8a6;
+        --primary-hover: #0d9488;
+        --primary-fg: #06211e;
+        --success: #4ade80;
+        --success-bg: #0d2b1d;
+        --warning: #fbbf24;
+        --warning-bg: #2a210d;
+        --error: #f87171;
+        --error-bg: #2d1414;
+        --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 40px;
+      font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #ffffff;
+      border-radius: 22px 22px 14px 14px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-notice {
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .alert-banner {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .alert-banner.error {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .alert-banner.warning {
+      display: block;
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .req {
+      color: var(--error);
+    }
+
+    .counter {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[dir="ltr"] {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: var(--surface);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.18);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    @media (min-width: 520px) {
+      .hero {
+        padding: 30px 28px;
+      }
+      .hero h1 {
+        font-size: 1.42rem;
+      }
+      .card {
+        padding: 28px;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+    }
+
+    .field-error {
+      display: none;
+      margin: 5px 2px 0;
+      font-size: 0.8rem;
+      color: var(--error);
+      font-weight: 600;
+    }
+    .field-hint {
+      display: none;
+      margin: 5px 2px 0;
+      font-size: 0.8rem;
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 14px;
+      background-color: var(--primary);
+      color: var(--primary-fg);
+      font-size: 1rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+      transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+    .submit-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: currentColor;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .submit-btn.loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .success-view {
+      display: none;
+      text-align: center;
+      padding: 14px 6px;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background-color: var(--success-bg);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .success-view h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .success-view p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .summary-box {
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: right;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+    .summary-label {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    .summary-val {
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .secondary-btn {
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .secondary-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 18px;
+      padding: 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="logo-box" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+            <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+            <circle cx="20" cy="10" r="2" />
+          </svg>
+        </div>
+        <div>
+          <h1>كلية الطب بنين بالقاهرة — جامعة الأزهر</h1>
+          <p>استمارة تسجيل رقم الجلوس والرقم القومي ورقم الهاتف</p>
+        </div>
+      </div>
+      <div class="privacy-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        بياناتك سرية ولا تظهر لأي طالب آخر
+      </div>
+    </header>
+
+    <main class="card">
+      <!-- Form View -->
+      <div id="formView">
+        <div class="form-notice">
+          <span>من فضلك تأكد من كتابة <strong>الرقم القومي (14 رقم)</strong> و<strong>رقم الهاتف (11 رقم)</strong> و<strong>رقم الجلوس</strong> بدقة قبل الضغط على إرسال.</span>
+        </div>
+
+        <div id="statusBanner" class="alert-banner" role="alert"></div>
+
+        <form id="studentForm" novalidate>
+          <div class="field">
+            <div class="label-row">
+              <label for="studentName">اسم الطالب رباعي <span class="req">*</span></label>
+            </div>
+            <input id="studentName" type="text" placeholder="مثال: أحمد محمد علي محمود" autocomplete="name" />
+            <p id="errName" class="field-error"></p>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <div class="label-row">
+                <label for="studentYear">الفرقة الدراسية <span class="req">*</span></label>
+              </div>
+              <select id="studentYear">
+                <option value="الفرقة الأولى">الفرقة الأولى</option>
+                <option value="الفرقة الثانية">الفرقة الثانية</option>
+                <option value="الفرقة الثالثة">الفرقة الثالثة</option>
+                <option value="الفرقة الرابعة">الفرقة الرابعة</option>
+                <option value="الفرقة الخامسة">الفرقة الخامسة</option>
+                <option value="الامتياز">الامتياز</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="seatNumber">رقم الجلوس <span class="req">*</span></label>
+              </div>
+              <input id="seatNumber" type="text" inputmode="numeric" dir="ltr" placeholder="مثال: 24518" autocomplete="off" />
+              <p id="errSeat" class="field-error"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="nationalId">الرقم القومي (14 رقم) <span class="req">*</span></label>
+              <span id="nidCounter" class="counter">0 / 14</span>
+            </div>
+            <input id="nationalId" type="text" inputmode="numeric" dir="ltr" maxlength="14" placeholder="30505150101234" autocomplete="off" />
+            <p id="nidHint" class="field-hint"></p>
+            <p id="errNid" class="field-error"></p>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="phoneNumber">رقم الهاتف (واتساب / اتصال) <span class="req">*</span></label>
+              <span id="phoneCounter" class="counter">0 / 11</span>
+            </div>
+            <input id="phoneNumber" type="tel" inputmode="numeric" dir="ltr" maxlength="11" placeholder="01012345678" autocomplete="tel" />
+            <p id="errPhone" class="field-error"></p>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="studentNotes">ملاحظات (اختياري — رقم المجموعة أو السكشن)</label>
+            </div>
+            <input id="studentNotes" type="text" placeholder="مثال: مجموعة أ — سكشن 3" autocomplete="off" />
+          </div>
+
+          <button id="submitBtn" type="submit" class="submit-btn">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="submitBtnText">إرسال وتسجيل البيانات</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Success View -->
+      <div id="successView" class="success-view">
+        <div class="success-icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h2>تم تسجيل بياناتك بنجاح!</h2>
+        <p>شكرًا لك، وصلت بياناتك بأمان إلى مسؤول السجل بالكلية.</p>
+        <div class="summary-box" id="summaryBox"></div>
+        <button type="button" id="registerAnotherBtn" class="secondary-btn">تسجيل طالب آخر</button>
+      </div>
+    </main>
+
+    <footer>
+      جميع البيانات تُرسل بشكل خاص ومباشر إلى جدول السجل الخاص بمسؤول الدفعة، ولا يتم عرضها لأي شخص آخر.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // ضع رابط استقبال البيانات من جداول جوجل هنا بعد تفعيله
+      const GOOGLE_SHEET_URL = "";
+
+      const formView = document.getElementById("formView");
+      const successView = document.getElementById("successView");
+      const summaryBox = document.getElementById("summaryBox");
+      const form = document.getElementById("studentForm");
+      const statusBanner = document.getElementById("statusBanner");
+
+      const nameInput = document.getElementById("studentName");
+      const yearSelect = document.getElementById("studentYear");
+      const seatInput = document.getElementById("seatNumber");
+      const nidInput = document.getElementById("nationalId");
+      const phoneInput = document.getElementById("phoneNumber");
+      const notesInput = document.getElementById("studentNotes");
+
+      const errName = document.getElementById("errName");
+      const errSeat = document.getElementById("errSeat");
+      const errNid = document.getElementById("errNid");
+      const errPhone = document.getElementById("errPhone");
+      const nidCounter = document.getElementById("nidCounter");
+      const nidHint = document.getElementById("nidHint");
+      const phoneCounter = document.getElementById("phoneCounter");
+
+      const submitBtn = document.getElementById("submitBtn");
+      const submitBtnText = document.getElementById("submitBtnText");
+      const registerAnotherBtn = document.getElementById("registerAnotherBtn");
+
+      function normalizeDigits(str) {
+        if (!str) return "";
+        const ar = "٠١٢٣٤٥٦٧٨٩";
+        const fa = "۰۱۲۳۴۵۶۷۸۹";
+        let out = String(str);
+        for (let i = 0; i < 10; i++) {
+          out = out.replaceAll(ar[i], String(i)).replaceAll(fa[i], String(i));
+        }
+        return out.replace(/\D/g, "");
+      }
+
+      function extractBirthDate(nid) {
+        if (!/^[23]\d{13}$/.test(nid)) return null;
+        const century = nid[0] === "2" ? 1900 : 2000;
+        const year = century + parseInt(nid.slice(1, 3), 10);
+        const month = parseInt(nid.slice(3, 5), 10);
+        const day = parseInt(nid.slice(5, 7), 10);
+        if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+        const d = new Date(year, month - 1, day);
+        if (d.getFullYear() !== year || d.getMonth() !== month - 1 || d.getDate() !== day) return null;
+        return `${String(day).padStart(2, "0")}/${String(month).padStart(2, "0")}/${year}`;
+      }
+
+      function clearErrors() {
+        [errName, errSeat, errNid, errPhone].forEach((el) => {
+          el.textContent = "";
+          el.style.display = "none";
+        });
+        statusBanner.className = "alert-banner";
+        statusBanner.textContent = "";
+      }
+
+      function showError(el, msg) {
+        el.textContent = msg;
+        el.style.display = "block";
+      }
+
+      function setBanner(type, msg) {
+        statusBanner.className = "alert-banner " + type;
+        statusBanner.textContent = msg;
+      }
+
+      function updateCounters() {
+        const seat = normalizeDigits(seatInput.value);
+        if (seatInput.value !== seat) seatInput.value = seat;
+
+        const nid = normalizeDigits(nidInput.value).slice(0, 14);
+        if (nidInput.value !== nid) nidInput.value = nid;
+        nidCounter.textContent = nid.length + " / 14";
+
+        if (nid.length === 14) {
+          const bd = extractBirthDate(nid);
+          if (bd) {
+            nidHint.textContent = "تاريخ الميلاد المستخرج: " + bd;
+            nidHint.style.color = "var(--success)";
+            nidHint.style.display = "block";
+          } else {
+            nidHint.textContent = "راجع الرقم القومي — يجب أن يبدأ بـ 2 أو 3 وتاريخ ميلاد صحيح";
+            nidHint.style.color = "var(--warning)";
+            nidHint.style.display = "block";
+          }
+        } else {
+          nidHint.style.display = "none";
+        }
+
+        const phone = normalizeDigits(phoneInput.value).slice(0, 11);
+        if (phoneInput.value !== phone) phoneInput.value = phone;
+        phoneCounter.textContent = phone.length + " / 11";
+      }
+
+      function escapeHtml(text) {
+        const d = document.createElement("div");
+        d.textContent = text == null ? "" : String(text);
+        return d.innerHTML;
+      }
+
+      [seatInput, nidInput, phoneInput].forEach((el) => el.addEventListener("input", updateCounters));
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearErrors();
+
+        const name = nameInput.value.trim().replace(/\s+/g, " ");
+        const year = yearSelect.value;
+        const seatNumber = normalizeDigits(seatInput.value.trim());
+        const nationalId = normalizeDigits(nidInput.value.trim());
+        const phone = normalizeDigits(phoneInput.value.trim());
+        const notes = notesInput.value.trim();
+
+        let invalid = false;
+
+        if (name.split(" ").length < 2 || name.length < 5) {
+          showError(errName, "من فضلك اكتب اسم الطالب بشكل كامل (ثنائي أو رباعي على الأقل).");
+          invalid = true;
+        }
+        if (!seatNumber) {
+          showError(errSeat, "من فضلك أدخل رقم الجلوس.");
+          invalid = true;
+        }
+        if (nationalId.length !== 14 || !extractBirthDate(nationalId)) {
+          showError(errNid, "الرقم القومي غير صحيح — لازم يكون 14 رقم ويبدأ بـ 2 أو 3.");
+          invalid = true;
+        }
+        if (!/^01[0125]\d{8}$/.test(phone)) {
+          showError(errPhone, "رقم الهاتف لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.");
+          invalid = true;
+        }
+
+        if (invalid) {
+          setBanner("error", "من فضلك راجع البيانات المحددة باللون الأحمر.");
+          return;
+        }
+
+        if (!GOOGLE_SHEET_URL) {
+          setBanner("warning", "النموذج في خطوة التفعيل الأخيرة حاليًا — لم يتم ربط جدول الاستقبال بعد. من فضلك حاول مرة أخرى بعد دقائق.");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.classList.add("loading");
+        submitBtnText.textContent = "جاري حفظ البيانات...";
+
+        try {
+          const res = await fetch(GOOGLE_SHEET_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              name,
+              year,
+              seatNumber,
+              nationalId,
+              phone,
+              notes
+            })
+          });
+
+          const data = await res.json().catch(() => null);
+          if (!res.ok || (data && data.ok === false)) {
+            setBanner("error", (data && data.error) || "حصل خطأ أثناء التسجيل، من فضلك حاول مرة تانية.");
+            return;
+          }
+
+          summaryBox.innerHTML = `
+            <div class="summary-row"><span class="summary-label">الاسم</span><span class="summary-val">${escapeHtml(name)}</span></div>
+            <div class="summary-row"><span class="summary-label">الفرقة</span><span class="summary-val">${escapeHtml(year)}</span></div>
+            <div class="summary-row"><span class="summary-label">رقم الجلوس</span><span class="summary-val" dir="ltr">${escapeHtml(seatNumber)}</span></div>
+          `;
+          formView.style.display = "none";
+          successView.style.display = "block";
+          form.reset();
+          updateCounters();
+        } catch {
+          setBanner("error", "تعذّر الاتصال بالإنترنت أو بجدول التسجيل، تأكد من الشبكة وجرّب مرة تانية.");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove("loading");
+          submitBtnText.textContent = "إرسال وتسجيل البيانات";
+        }
+      });
+
+      registerAnotherBtn.addEventListener("click", () => {
+        successView.style.display = "none";
+        formView.style.display = "block";
+        clearErrors();
+        nameInput.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
